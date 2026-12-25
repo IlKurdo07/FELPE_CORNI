@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  /* ---------- CIAO---------- */
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050608">
+<meta name="description" content="Anteprima di design delle felpe studentesche dell'I.I.S. Fermo Corni di Modena. Rilascio previsto per l'anno nuovo.">
+<title>I.I.S. Corni Modena — Lookbook Felpe</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- Palette: nero, blu, giallo (solo micro-dettagli) ---------- */
+:root{
+  --black:#050608;
+  --black-2:#090b11;
+  --navy:#0a1638;
+  --navy-2:#0d1f52;
+  --royal:#1d4ed8;
+  --blue-ink:#8fb0ff;          /* blu chiaro per testi su nero */
+  --yellow:#facc15;
+  --text:#f2f5ff;
+  --muted:#b3bedc;
+  --line:rgba(61,108,240,.34);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:'Barlow Condensed','Arial Narrow','Roboto Condensed',sans-serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --header:64px;
+  --pad:clamp(20px,5vw,56px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--black);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+::selection{background:var(--royal);color:#fff}
+.wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:90;background:var(--royal);padding:8px 16px;border-radius:4px}
+.skip:focus{top:12px}
+section[id]{scroll-margin-top:var(--header)}
+
+/* ---------- Progress + micro-nav ---------- */
+.progress{position:fixed;inset:0 0 auto 0;height:2px;background:var(--yellow);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+.site-header{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--header);background:rgba(5,6,8,.86);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.site-header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:.08em;display:flex;align-items:baseline;gap:10px}
+.brand i{width:5px;height:5px;background:var(--yellow);border-radius:50%;margin-left:-8px}
+.brand small{font-family:var(--sans);font-weight:500;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.nav ul{display:flex;list-style:none;gap:clamp(18px,3vw,36px)}
+.nav a{position:relative;display:block;padding:12px 0;font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav a:hover,.nav a[aria-current="true"]{color:var(--text)}
+.nav a[aria-current="true"]::after{transform:scaleX(1)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:calc(var(--header) + 24px) 0 80px;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
+.hero::before{ /* griglia editoriale */
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/25% 100%;
+  opacity:.35;
+  -webkit-mask-image:linear-gradient(transparent,#000 40%,transparent);mask-image:linear-gradient(transparent,#000 40%,transparent)}
+.glow{position:absolute;z-index:-1;width:min(1100px,150vw);aspect-ratio:1;left:50%;top:50%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(29,78,216,.55),rgba(29,78,216,.16) 55%,transparent);
+  transform:translate(-50%,-50%);animation:drift 18s ease-in-out infinite;pointer-events:none}
+@keyframes drift{
+  0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.8}
+  35%{transform:translate(-44%,-55%) scale(1.14);opacity:1}
+  70%{transform:translate(-57%,-46%) scale(.94);opacity:.65}
+}
+.hero-inner{text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.66rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--yellow);flex:none}
+.hero h1{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.84;margin:22px 0 24px;letter-spacing:-.005em}
+.hero h1 .l{display:block;overflow:hidden;padding:.03em 0}
+.hero h1 .l>span{display:block}
+.hero h1 .l1{font-size:clamp(1.8rem,min(7vw,7vh),5.5rem);color:var(--blue-ink);letter-spacing:.16em;text-indent:.16em}
+.hero h1 .l2{font-size:clamp(5rem,min(27vw,28vh),19rem)}
+.hero h1 .l3{font-size:clamp(3rem,min(15.5vw,16vh),11rem);color:transparent;-webkit-text-stroke:1.5px var(--blue-ink)}
+.hero p{max-width:34rem;margin:0 auto 28px;color:var(--muted);font-size:clamp(.95rem,1.4vw,1.08rem)}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 30px;background:var(--royal);border-bottom:2px solid var(--yellow);font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;transition:background .3s,transform .4s var(--ease)}
+.btn:hover{background:#2559e6;transform:translateY(-2px)}
+.btn svg{transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateY(3px)}
+.hero-foot{position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:space-between;gap:12px;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.js .enter{opacity:0;animation:rise 1s var(--ease) forwards;animation-delay:var(--d,0s)}
+.js .hero h1 .l>span{transform:translateY(105%);animation:line 1.1s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes line{to{transform:none}}
+
+/* ---------- Capitoli ---------- */
+.chapter{position:relative;padding:clamp(80px,11vw,160px) 0;border-bottom:1px solid var(--line)}
+.chapter.alt{background:linear-gradient(180deg,var(--black),var(--navy) 50%,var(--black))}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
+@media (min-width:960px){
+  .grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(48px,6vw,96px)}
+  .grid.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .grid.flip .shot{order:2}
+}
+.num{display:block;font-family:var(--display);font-weight:800;font-size:clamp(4.5rem,9vw,8rem);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--royal);margin-bottom:22px}
+h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(2.5rem,5.2vw,4.4rem);line-height:.94;margin:14px 0 22px;text-wrap:balance}
+.copy p{color:var(--muted);max-width:36rem}
+.copy p+p{margin-top:14px}
+.copy strong{color:var(--text);font-weight:500}
+.spec{margin-top:30px;border-top:1px solid var(--line)}
+.spec div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.8rem}
+.spec dt{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--blue-ink);align-self:center}
+.spec dd{text-align:right}
+
+/* ---------- Frame fotografici ---------- */
+.shot{min-width:0}
+.tilt{perspective:1100px}
+.frame{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--navy);border:1px solid var(--royal);cursor:zoom-in;text-align:center;
+  transform:translate3d(var(--mx,0),var(--my,0),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .5s var(--ease),border-color .3s}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.frame::after{ /* riflesso che segue il puntatore */
+  content:"";position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s;mix-blend-mode:screen;
+  background:radial-gradient(420px circle at var(--px,50%) var(--py,50%),rgba(29,78,216,.45),rgba(250,204,21,.09) 40%,transparent 68%)}
+@media (hover:hover) and (pointer:fine){
+  .frame:hover{border-color:var(--yellow)}
+  .frame:hover img{transform:scale(1.045)}
+  .frame:hover::after{opacity:1}
+}
+.expand{position:absolute;right:12px;bottom:12px;z-index:2;width:40px;height:40px;display:grid;place-items:center;background:rgba(5,6,8,.82);border:1px solid var(--royal)}
+.caption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.caption span:first-child::before{content:"";display:inline-block;width:5px;height:5px;background:var(--yellow);margin-right:10px;vertical-align:middle;margin-top:-2px}
+.fallback{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;
+  background:repeating-linear-gradient(135deg,var(--navy) 0 18px,var(--navy-2) 18px 19px)}
+.fallback b{font-family:var(--display);font-size:1.8rem;text-transform:uppercase;line-height:1}
+.fallback small{color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}
+.is-missing img{display:none}
+.is-missing .fallback{display:flex}
+
+/* ---------- Reveal ---------- */
+.js [data-reveal] .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js [data-reveal] .wipe{clip-path:inset(0 0 100% 0);transition:clip-path 1.15s var(--ease)}
+.js [data-reveal].in .rv{opacity:1;transform:none}
+.js [data-reveal].in .wipe{clip-path:inset(-4% -4% -4% -4%)}
+
+/* ---------- Bussola ---------- */
+.compass{margin-top:clamp(56px,8vw,104px);border:1px solid var(--royal);background:var(--black-2);display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:clamp(22px,4vw,48px);align-items:center}
+@media (min-width:860px){.compass{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.compass h3{font-family:var(--display);font-size:clamp(1.9rem,3.4vw,2.7rem);text-transform:uppercase;line-height:1;margin:12px 0}
+.compass p{color:var(--muted);font-size:.92rem}
+.dial{position:relative;width:min(100%,360px);aspect-ratio:1;margin-inline:auto}
+.dial svg{position:absolute;inset:13%;width:74%;height:74%;overflow:visible}
+.rose{transform-origin:100px 100px;transform:rotate(var(--angle,0deg));transition:transform .9s var(--ease)}
+.pt{--a:0deg;position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;display:grid;place-items:center;
+  transform:rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc(var(--a) * -1));
+  border:1px solid var(--line);background:var(--black);font-size:.66rem;font-weight:600;letter-spacing:.06em;transition:border-color .25s,background .25s}
+.dial{--r:min(158px,calc(50vw - 74px))}
+.pt:hover{border-color:var(--royal);background:var(--navy)}
+.pt[aria-pressed="true"]{background:var(--royal);border-color:var(--yellow)}
+.hint{margin-top:22px;border-left:2px solid var(--yellow);padding:4px 0 4px 18px;min-height:8.2em}
+.hint b{display:block;font-weight:600;color:var(--text);font-size:1rem;margin-bottom:4px}
+
+/* ---------- Vista completa ---------- */
+.full-head{text-align:center;max-width:46rem;margin:0 auto 48px}
+.full-head p{color:var(--muted)}
+.full{max-width:1080px;margin-inline:auto}
+
+/* ---------- Crediti ---------- */
+.credits{padding:clamp(96px,14vw,180px) 0}
+.card{position:relative;max-width:820px;margin-inline:auto;text-align:center;padding:clamp(48px,8vw,88px) clamp(22px,6vw,72px);border:1px solid var(--royal);background:linear-gradient(160deg,var(--navy-2),var(--navy) 55%,var(--black-2));transition:border-color .35s,transform .5s var(--ease)}
+.card::before,.card::after{content:"";position:absolute;width:28px;height:28px;border:solid var(--yellow);opacity:.55;transition:width .5s var(--ease),height .5s var(--ease),opacity .3s}
+.card::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.card::after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+@media (hover:hover){
+  .card:hover{transform:translateY(-4px)}
+  .card:hover::before,.card:hover::after{width:64px;height:64px;opacity:1}
+}
+.card p{color:var(--muted);max-width:32rem;margin-inline:auto;font-size:1.02rem}
+.designer{display:inline-block;margin:8px 0 22px;font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;border-bottom:2px solid var(--yellow);text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area-inset-bottom));font-size:.78rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* ---------- Lightbox ---------- */
+dialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:rgba(3,4,7,.97);color:var(--text)}
+dialog::backdrop{background:var(--black)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);animation:fade .35s ease}
+@keyframes fade{from{opacity:0}}
+.lb-top,.lb-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(14px,3vw,32px)}
+.lb-top{border-bottom:1px solid var(--line);padding-top:calc(12px + env(safe-area-inset-top))}
+.lb-bottom{border-top:1px solid var(--line);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.lb-count{font-size:.66rem;letter-spacing:.28em;color:var(--blue-ink)}
+.lb-title{font-family:var(--display);font-size:1.25rem;text-transform:uppercase;text-align:center;line-height:1.1}
+.lb-btn{min-width:48px;height:48px;padding:0 14px;display:grid;place-items:center;flex:none;border:1px solid var(--royal);font-size:1.1rem;transition:background .25s}
+.lb-btn:hover{background:var(--royal)}
+.lb-stage{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom}
+.lb-stage img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;transition:transform .45s var(--ease)}
+.lb-stage.zoomed{touch-action:none}
+.lb-stage.zoomed img{transform:scale(2.4);cursor:zoom-out}
+.lb-stage .fallback{background:var(--navy)}
+
+/* ---------- Mobile ---------- */
+@media (max-width:719px){
+  :root{--header:56px;--pad:20px}
+  .brand{display:none}
+  .site-header .wrap{padding-inline:12px}
+  .nav,.nav ul{width:100%}
+  .nav ul{justify-content:space-between;gap:4px}
+  .nav a{font-size:.62rem;letter-spacing:.1em;padding:14px 4px}
+  .hero-foot{flex-direction:column;align-items:center;gap:2px;bottom:18px}
+  .caption{letter-spacing:.16em}
+  .expand{width:34px;height:34px;right:8px;bottom:8px}
+  .lb-title{font-size:1rem}
+}
+
+/* ---------- Movimento ridotto ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .enter,.js [data-reveal] .rv{opacity:1;transform:none}
+  .js .hero h1 .l>span{transform:none}
+  .js [data-reveal] .wipe{clip-path:none}
+  .glow{transform:translate(-50%,-50%)}
+  .frame,.frame:hover img,.card:hover,.btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#torso">Salta ai dettagli</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Torna all'inizio">FC<i aria-hidden="true"></i><small>Lookbook</small></a>
+    <nav class="nav" aria-label="Sezioni">
+      <ul>
+        <li><a href="#torso">Torso</a></li>
+        <li><a href="#polso">Polso</a></li>
+        <li><a href="#cappuccio">Cappuccio</a></li>
+        <li><a href="#intera">Intera</a></li>
+        <li><a href="#credits">Crediti</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner" id="hero-inner">
+      <p class="eyebrow enter" style="--d:.05s">Anteprima di design</p>
+      <h1 id="hero-title" aria-label="I.I.S. Corni Modena">
+        <span class="l l1" aria-hidden="true"><span style="--d:.15s">I.I.S.</span></span>
+        <span class="l l2" aria-hidden="true"><span style="--d:.27s">Corni</span></span>
+        <span class="l l3" aria-hidden="true"><span style="--d:.39s">Modena</span></span>
+      </h1>
+      <p class="enter" style="--d:.65s">La felpa degli studenti in grigio melange, con ricami blu e profili gialli. Quattro punti di vista per scoprirla da vicino.</p>
+      <div class="enter" style="--d:.8s">
+        <a class="btn" href="#torso">Scopri i dettagli
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="wrap hero-foot enter" style="--d:1s">
+      <span>I.I.S. “Fermo Corni” · Modena</span>
+      <span>Rilascio previsto per l'anno nuovo</span>
+    </div>
+  </section>
+
+  <!-- ===== 01 TORSO ===== -->
+  <section class="chapter" id="torso" aria-labelledby="t-torso">
+    <div class="wrap grid" data-reveal>
+      <figure class="shot">
+        <div class="wipe tilt">
+          <button type="button" class="frame" data-index="0" aria-label="Ingrandisci la foto del torso">
+            <img src="Torso_Felpa.jpeg" width="2304" height="1728" loading="lazy" decoding="async" alt="Torso della felpa grigio melange con la scritta I.I.S. CORNI MODENA ricamata in blu con profilo giallo">
+            <span class="fallback"><b>Torso</b><small>Foto non disponibile: Torso_Felpa.jpeg</small></span>
+          </button>
+        </div>
+        <figcaption class="caption"><span>Ricamo frontale</span><span>Ingrandisci</span></figcaption>
+      </figure>
+      <div class="copy">
+        <div class="rv"><span class="num" aria-hidden="true">01</span><p class="eyebrow">Identità e storia</p></div>
+        <h2 class="rv" id="t-torso" style="--d:.08s">I.I.S. Corni Modena</h2>
+        <div class="rv" style="--d:.16s">
+          <p>La scritta in stile <strong>college</strong> attraversa il petto: blu pieno, profilo giallo, il nome della scuola portato in primo piano.</p>
+          <p>Il Corni nasce a Modena nel <strong>1921</strong> e porta il nome di Fermo Corni. Da oltre un secolo lega studio tecnico, laboratorio e territorio, formando generazioni di studenti, tecnici e professionisti.</p>
+        </div>
+        <dl class="spec rv" style="--d:.24s">
+          <div><dt>Posizione</dt><dd>Petto</dd></div>
+          <div><dt>Finitura</dt><dd>Ricamo blu, profilo giallo</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 POLSO ===== -->
+  <section class="chapter alt" id="polso" aria-labelledby="t-polso">
+    <div class="wrap grid flip" data-reveal>
+      <figure class="shot">
+        <div class="wipe tilt">
+          <button type="button" class="frame" data-index="1" aria-label="Ingrandisci la foto del polso destro">
+            <img src="Polso_Felpa.jpeg" width="2304" height="1728" loading="lazy" decoding="async" alt="Polso destro della felpa con il logo studentesco FC ricamato in blu con profilo giallo">
+            <span class="fallback"><b>Polso destro</b><small>Foto non disponibile: Polso_Felpa.jpeg</small></span>
+          </button>
+        </div>
+        <figcaption class="caption"><span>Logo studentesco</span><span>Ingrandisci</span></figcaption>
+      </figure>
+      <div class="copy">
+        <div class="rv"><span class="num" aria-hidden="true">02</span><p class="eyebrow">Polso destro</p></div>
+        <h2 class="rv" id="t-polso" style="--d:.08s">Il segno “FC”</h2>
+        <div class="rv" style="--d:.16s">
+          <p>Sul polso destro c'è il logo studentesco <strong>“FC”</strong>: piccolo, ma sempre in vista quando scrivi, lavori in laboratorio o alzi la mano.</p>
+          <p>Rappresenta gli obiettivi dei Rappresentanti: <strong>dare voce agli studenti</strong>, favorire la partecipazione e offrire supporto concreto nella vita scolastica di ogni giorno.</p>
+        </div>
+        <dl class="spec rv" style="--d:.24s">
+          <div><dt>Posizione</dt><dd>Polso destro</dd></div>
+          <div><dt>Obiettivo</dt><dd>Voce, partecipazione, supporto</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 CAPPUCCIO ===== -->
+  <section class="chapter" id="cappuccio" aria-labelledby="t-cappuccio">
+    <div class="wrap grid" data-reveal>
+      <figure class="shot">
+        <div class="wipe tilt">
+          <button type="button" class="frame" data-index="2" aria-label="Ingrandisci la foto del cappuccio">
+            <img src="Cappuccio_Felpa.jpeg" width="2304" height="1728" loading="lazy" decoding="async" alt="Cappuccio della felpa con una Rosa dei Venti a otto punte ricamata in blu e giallo">
+            <span class="fallback"><b>Cappuccio</b><small>Foto non disponibile: Cappuccio_Felpa.jpeg</small></span>
+          </button>
+        </div>
+        <figcaption class="caption"><span>Rosa dei Venti</span><span>Ingrandisci</span></figcaption>
+      </figure>
+      <div class="copy">
+        <div class="rv"><span class="num" aria-hidden="true">03</span><p class="eyebrow">Sul cappuccio</p></div>
+        <h2 class="rv" id="t-cappuccio" style="--d:.08s">Otto punte, una bussola</h2>
+        <div class="rv" style="--d:.16s">
+          <p>Nella <strong>Rosa dei Venti a otto punte</strong> ogni punta rappresenta un indirizzo dell'Istituto e le possibilità di sbocco che apre per il futuro.</p>
+          <p>La posizione non è casuale: sopra la testa, il ricamo diventa una <strong>bussola per il futuro</strong> che accompagna le scelte di chi la indossa.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap" data-reveal>
+      <div class="compass rv" id="compass">
+        <div>
+          <p class="eyebrow">Bussola interattiva</p>
+          <h3>Scegli una punta</h3>
+          <p>Tocca una direzione per vedere il percorso collegato.</p>
+          <div class="hint" aria-live="polite">
+            <p><b id="hint-title">Otto direzioni</b><span id="hint-text">Da qualunque punta si parta, c'è una strada che porta avanti: studio, lavoro, impresa o ricerca.</span></p>
+          </div>
+        </div>
+        <div class="dial" id="dial" role="group" aria-label="Rosa dei Venti: scegli un indirizzo">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="96" fill="none" stroke="#1d4ed8" stroke-width=".8"/>
+            <circle cx="100" cy="100" r="84" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-dasharray=".8 10.195" opacity=".7"/>
+            <g class="rose" id="rose" stroke="#1d4ed8" stroke-width=".8" stroke-linejoin="round">
+              <g transform="rotate(45 100 100)">
+                <path id="minor" d="M100 44 L108 92 L100 100Z M156 100 L108 108 L100 100Z M100 156 L92 108 L100 100Z M44 100 L92 92 L100 100Z" fill="#1d4ed8"/>
+                <path d="M100 44 L92 92 L100 100Z M156 100 L108 92 L100 100Z M100 156 L108 108 L100 100Z M44 100 L92 108 L100 100Z" fill="#0a1638"/>
+              </g>
+              <path d="M100 14 L112 88 L100 100Z M186 100 L112 112 L100 100Z M100 186 L88 112 L100 100Z M14 100 L88 88 L100 100Z" fill="#1d4ed8"/>
+              <path d="M100 14 L88 88 L100 100Z M186 100 L112 88 L100 100Z M100 186 L112 112 L100 100Z M14 100 L88 112 L100 100Z" fill="#0a1638"/>
+              <path d="M100 14 L103 33" stroke="#facc15" stroke-width="2.5" fill="none"/>
+              <circle cx="100" cy="100" r="3.5" fill="#facc15" stroke="none"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 VISTA COMPLETA ===== -->
+  <section class="chapter alt" id="intera" aria-labelledby="t-intera">
+    <div class="wrap" data-reveal>
+      <header class="full-head copy">
+        <div class="rv"><span class="num" aria-hidden="true">04</span><p class="eyebrow">Vista completa</p></div>
+        <h2 class="rv" id="t-intera" style="--d:.08s">Tutta la felpa</h2>
+        <p class="rv" style="--d:.16s">Grigio melange e taglio pulito. Scritta sul petto, “FC” sul polso destro e Rosa dei Venti sul cappuccio si leggono insieme come un'unica identità.</p>
+      </header>
+      <figure class="shot full">
+        <div class="wipe tilt">
+          <button type="button" class="frame" data-index="3" aria-label="Ingrandisci la foto della felpa completa">
+            <img src="Completo_Felpa.jpeg" width="2304" height="1728" loading="lazy" decoding="async" alt="Felpa grigio melange vista per intero, con scritta frontale, logo FC sul polso destro e Rosa dei Venti sul cappuccio">
+            <span class="fallback"><b>Felpa completa</b><small>Foto non disponibile: Completo_Felpa.jpeg</small></span>
+          </button>
+        </div>
+        <figcaption class="caption"><span>Fronte</span><span>Ingrandisci</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== CREDITI ===== -->
+  <section class="credits" id="credits" aria-labelledby="t-credits">
+    <div class="wrap" data-reveal>
+      <div class="rv">
+        <div class="card">
+          <p class="eyebrow">Crediti e ringraziamenti</p>
+          <h2 id="t-credits">Dietro il design</h2>
+          <p>Un grazie speciale a</p>
+          <span class="designer">[Nome Designer]</span>
+          <p>per l'idea creativa, la cura dei dettagli e la realizzazione grafica del design di questa felpa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer">
+  <div class="wrap">
+    <p>Rappresentanti degli Studenti · I.I.S. “Fermo Corni” Modena</p>
+    <p>Anteprima di solo design — rilascio per l'anno nuovo</p>
+  </div>
+</footer>
+
+<!-- ===== LIGHTBOX ===== -->
+<dialog id="lightbox" aria-labelledby="lb-title">
+  <div class="lb-top">
+    <span class="lb-count" id="lb-count"></span>
+    <button type="button" class="lb-btn" id="lb-close" aria-label="Chiudi (Esc)">✕</button>
+  </div>
+  <div class="lb-stage" id="lb-stage">
+    <img id="lb-img" alt="">
+    <span class="fallback"><b>Foto non disponibile</b><small id="lb-missing"></small></span>
+  </div>
+  <div class="lb-bottom">
+    <button type="button" class="lb-btn" id="lb-prev" aria-label="Foto precedente">←</button>
+    <div>
+      <p class="lb-title" id="lb-title" aria-live="polite"></p>
+      <p class="caption" style="justify-content:center;margin-top:4px">Tocca la foto per lo zoom</p>
+    </div>
+    <button type="button" class="lb-btn" id="lb-next" aria-label="Foto successiva">→</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+
+  /* Fallback immagini */
+  $$('.frame img').forEach((img) => {
+    const fail = () => img.closest('.frame').classList.add('is-missing');
+    img.addEventListener('error', fail);
+    if (img.complete && img.getAttribute('src') && !img.naturalWidth && img.loading !== 'lazy') fail();
+  });
+
+  /* Reveal */
+  const revealer = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      revealer.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  $$('[data-reveal]').forEach((el) => revealer.observe(el));
+
+  /* Indicatore sezione corrente */
+  const links = new Map($$('.nav a').map((a) => [a.hash.slice(1), a]));
+  const setCurrent = (id) => links.forEach((a, key) => {
+    if (key === id) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
+  });
+  let current = '', atEnd = false;
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) current = e.target.id || '';
+      else if (current === e.target.id) current = '';
+    });
+    if (!atEnd) setCurrent(current);
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  $$('main > section').forEach((s) => spy.observe(s));
+  new IntersectionObserver(([e]) => {
+    atEnd = e.isIntersecting;
+    setCurrent(atEnd ? 'credits' : current);
+  }, { threshold: 0.9 }).observe($('#footer'));
+
+  /* Scroll: progresso, parallasse, rotazione bussola */
+  const progress = $('#progress');
+  const heroInner = $('#hero-inner');
+  const rose = $('#rose');
+  const compass = $('#compass');
+  let chosen = null, angle = 0, ticking = false;
+
+  const onScroll = () => {
+    ticking = false;
+    const y = scrollY, vh = innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
+    progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+
+    if (reduced.matches) {
+      heroInner.style.transform = heroInner.style.opacity = '';
+      return;
+    }
+    if (y < vh * 1.2) {
+      heroInner.style.transform = `translate3d(0, ${y * 0.16}px, 0)`;
+      heroInner.style.opacity = Math.max(0, 1 - y / (vh * 0.9));
+    }
+    if (chosen === null) {
+      const r = compass.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) {
+        angle = ((vh - r.top) / (vh + r.height) - 0.5) * 90;
+        rose.style.setProperty('--angle', `${angle}deg`);
+      }
+    }
+  };
+  const requestTick = () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  };
+  addEventListener('scroll', requestTick, { passive: true });
+  addEventListener('resize', requestTick);
+  reduced.addEventListener('change', requestTick);
+  onScroll();
+
+  /* Bussola — modifica qui i testi degli indirizzi (in senso orario da Nord) */
+  const paths = [
+    ['N',  'Informatica e Telecomunicazioni', 'Sviluppo software, reti, sicurezza informatica; ITS e Ingegneria informatica.'],
+    ['NE', 'Scienze Applicate', 'Basi solide in scienze e informatica per affrontare l’università.'],
+    ['E',  'Elettronica', 'Circuiti, schede e sistemi programmabili; lavoro tecnico, ITS o Ingegneria.'],
+    ['SE', 'Elettrotecnica', 'Impianti e macchine elettriche; installazione, progettazione o università.'],
+    ['S',  'Automazione', 'Robotica, PLC e controllo dei processi; industria, ITS o Ingegneria.'],
+    ['SO', 'Chimica, Materiali e Biotecnologie', 'Analisi di laboratorio, controllo qualità, ambiente; facoltà scientifiche.'],
+    ['O',  'Energia', 'Efficienza, impianti e fonti rinnovabili; professioni della transizione energetica.'],
+    ['NO', 'Meccanica e Meccatronica', 'Progettazione e industria dei motori; ITS e Ingegneria.']
+  ];
+  const dial = $('#dial');
+  const buttons = paths.map(([code, name, text], i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pt';
+    b.style.setProperty('--a', `${i * 45}deg`);
+    b.textContent = code;
+    b.setAttribute('aria-label', name);
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => {
+      chosen = i;
+      // rotazione per il percorso più breve
+      angle += ((i * 45 - angle) % 360 + 540) % 360 - 180;
+      rose.style.setProperty('--angle', `${angle}deg`);
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === b)));
+      $('#hint-title').textContent = name;
+      $('#hint-text').textContent = text;
+    });
+    dial.append(b);
+    return b;
+  });
+
+  /* Tilt magnetico e riflesso: solo desktop con puntatore preciso */
+  $$('.tilt').forEach((box) => {
+    const frame = box.firstElementChild;
+    let raf = 0, x = 0, y = 0;
+    box.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || !finePointer.matches || reduced.matches) return;
+      const r = box.getBoundingClientRect();
+      x = (e.clientX - r.left) / r.width;
+      y = (e.clientY - r.top) / r.height;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const s = frame.style;
+        s.setProperty('--rx', `${(0.5 - y) * 4}deg`);
+        s.setProperty('--ry', `${(x - 0.5) * 5}deg`);
+        s.setProperty('--mx', `${(x - 0.5) * 8}px`);
+        s.setProperty('--my', `${(y - 0.5) * 8}px`);
+        s.setProperty('--px', `${x * 100}%`);
+        s.setProperty('--py', `${y * 100}%`);
+      });
+    });
+    box.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(raf); raf = 0;
+      ['--rx', '--ry', '--mx', '--my'].forEach((p) => frame.style.removeProperty(p));
+    });
+  });
+
+  /* Lightbox */
+  const shots = [
+    ['Torso_Felpa.jpeg', 'Torso — I.I.S. Corni Modena'],
+    ['Polso_Felpa.jpeg', 'Polso destro — Logo FC'],
+    ['Cappuccio_Felpa.jpeg', 'Cappuccio — Rosa dei Venti'],
+    ['Completo_Felpa.jpeg', 'Felpa completa']
+  ];
+  const lb = $('#lightbox'), stage = $('#lb-stage'), big = $('#lb-img');
+  const frames = $$('.frame');
+  let index = 0, opener = null, startX = null, swiped = false;
+
+  const show = (i) => {
+    index = (i + shots.length) % shots.length;
+    const [src, title] = shots[index];
+    stage.classList.remove('zoomed', 'is-missing');
+    big.src = src;
+    big.alt = frames[index].querySelector('img').alt;
+    $('#lb-title').textContent = title;
+    $('#lb-count').textContent = `0${index + 1} / 0${shots.length}`;
+    $('#lb-missing').textContent = src;
+  };
+  big.addEventListener('error', () => stage.classList.add('is-missing'));
+
+  frames.forEach((f) => f.addEventListener('click', () => {
+    opener = f;
+    show(Number(f.dataset.index));
+    lb.showModal();
+    document.documentElement.style.overflow = 'hidden';
+  }));
+  $('#lb-close').addEventListener('click', () => lb.close());
+  $('#lb-prev').addEventListener('click', () => show(index - 1));
+  $('#lb-next').addEventListener('click', () => show(index + 1));
+  lb.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    opener?.focus({ preventScroll: true });
+  });
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+  });
+
+  /* Zoom (click/tap) e swipe */
+  const aim = (e) => {
+    const r = stage.getBoundingClientRect();
+    big.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`;
+  };
+  big.addEventListener('click', (e) => {
+    if (swiped) { swiped = false; return; }
+    aim(e);
+    stage.classList.toggle('zoomed');
+  });
+  stage.addEventListener('pointermove', (e) => { if (stage.classList.contains('zoomed')) aim(e); });
+  stage.addEventListener('pointerdown', (e) => {
+    swiped = false;
+    startX = e.pointerType === 'touch' && !stage.classList.contains('zoomed') ? e.clientX : null;
+  });
+  stage.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 50) { swiped = true; show(index + (dx < 0 ? 1 : -1)); }
+  });
+})();
+</script>
+</body>
+</html>

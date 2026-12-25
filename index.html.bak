@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I.I.S. Corni Modena — Design Felpe</title>
+    
+    <!-- Font Google: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brandBlack: '#08090c',
+                        brandBlue: '#0f172a',
+                        brandBlueLight: '#13203d',
+                        brandBlueBorder: '#1e3a8a',
+                        brandYellow: '#facc15',
+                        brandYellowDark: '#eab308',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050507;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Effetto grana sottilissimo sullo sfondo */
+        .bg-grid-subtle {
+            background-image: radial-gradient(rgba(29, 78, 216, 0.22) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+
+        /* Barra di progresso allo scroll */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background-color: #facc15;
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.8);
+            z-index: 60;
+            transition: width 0.08s linear;
+        }
+
+        /* Animazione ambientale del bagliore blu nello sfondo */
+        @keyframes driftGlow {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1) translate3d(0px, 0px, 0px);
+                opacity: 0.22;
+            }
+            33% {
+                transform: translate(-50%, -50%) scale(1.12) translate3d(38px, -24px, 0px);
+                opacity: 0.30;
+            }
+            66% {
+                transform: translate(-50%, -50%) scale(0.95) translate3d(-32px, 28px, 0px);
+                opacity: 0.18;
+            }
+        }
+
+        .ambient-glow {
+            animation: driftGlow 16s ease-in-out infinite;
+            will-change: transform, opacity;
+        }
+
+        /* Animazione di ingresso sequenziale nella Hero */
+        @keyframes heroEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-stagger {
+            opacity: 0;
+            animation: heroEnter 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            will-change: transform, opacity;
+        }
+
+        .hero-delay-1 { animation-delay: 0.08s; }
+        .hero-delay-2 { animation-delay: 0.20s; }
+        .hero-delay-3 { animation-delay: 0.34s; }
+        .hero-delay-4 { animation-delay: 0.46s; }
+        .hero-delay-5 { animation-delay: 0.60s; }
+
+        /* Indicatore di scroll fluttuante */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(7px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 2.4s ease-in-out infinite;
+        }
+
+        /* Animazioni reveal allo scroll con sfalsamento (immagine + testo) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal .reveal-child {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active .reveal-child {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal.active .reveal-child:nth-child(2) {
+            transition-delay: 0.14s;
+        }
+
+        /* Stile card in Blu con effetto lift, zoom immagine e glow blu/giallo */
+        .showcase-card {
+            background: linear-gradient(145deg, #13203d 0%, #0f172a 100%);
+            border: 1px solid #1d4ed8;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.35s ease,
+                        box-shadow 0.45s ease;
+            will-change: transform, box-shadow;
+        }
+
+        .showcase-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(250, 204, 21, 0.75);
+            box-shadow: 0 24px 54px -20px rgba(29, 78, 216, 0.65),
+                        0 0 20px -6px rgba(250, 204, 21, 0.25);
+        }
+
+        .showcase-card img {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        .showcase-card:hover img {
+            transform: scale(1.045);
+        }
+
+        /* Rispetto per prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-glow,
+            .animate-float,
+            .animate-pulse {
+                animation: none !important;
+            }
+            .hero-stagger,
+            .reveal,
+            .reveal .reveal-child {
+                opacity: 1 !important;
+                transform: none !important;
+                animation: none !important;
+                transition: none !important;
+            }
+            .showcase-card,
+            .showcase-card img {
+                transition: none !important;
+                transform: none !important;
+            }
+            #scroll-progress {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-grid-subtle antialiased selection:bg-brandYellow/30 selection:text-white">
+
+    <!-- ================= BARRA DI PROGRESSO SCROLL ================= -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="fixed top-0 left-0 right-0 z-50 border-b border-brandBlueBorder/60 bg-brandBlack/85 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <span class="font-display font-bold text-base tracking-wider text-white">
+                    FC<span class="text-brandYellow">.</span>
+                </span>
+                <span class="hidden sm:inline-block h-3.5 w-[1px] bg-brandBlueBorder"></span>
+                <span class="hidden sm:inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-slate-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brandYellow"></span>
+                    Solo Design
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-widest text-slate-300">
+                <a href="#torso" class="hover:text-brandYellow transition-colors">Torso</a>
+                <a href="#polso" class="hover:text-brandYellow transition-colors">Polso</a>
+                <a href="#cappuccio" class="hover:text-brandYellow transition-colors">Cappuccio</a>
+                <a href="#intera" class="hover:text-brandYellow transition-colors">Vista Intera</a>
+                <a href="#credits" class="hover:text-brandYellow transition-colors">Credits</a>
+            </nav>
+
+            <a href="#torso" class="text-[11px] font-display font-semibold uppercase tracking-wider px-4 py-1.5 rounded-full bg-brandBlueLight border border-brandBlueBorder text-brandYellow hover:bg-brandYellow hover:text-brandBlack transition-all">
+                Esplora
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative min-h-[88vh] flex items-center justify-center pt-20 pb-16 px-5 sm:px-8 overflow-hidden">
+        <!-- Glow ambientale blu animato -->
+        <div class="ambient-glow absolute top-1/2 left-1/2 w-[540px] h-[540px] bg-blue-700/35 rounded-full blur-[150px] pointer-events-none"></div>
+
+        <div id="hero-parallax" class="relative z-10 max-w-4xl mx-auto text-center will-change-transform">
+            <!-- Badge Giallo -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-brandYellow/40 bg-brandBlue mb-8 hero-stagger hero-delay-1">
+                <span class="w-2 h-2 rounded-full bg-brandYellow animate-pulse"></span>
+                <span class="text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em] text-brandYellow">
+                    Solo Anteprima Design • Rilascio Anno Nuovo
+                </span>
+            </div>
+
+            <!-- Titolo -->
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.05] mb-6 hero-stagger hero-delay-2">
+                I.I.S. CORNI<br>
+                <span class="text-brandYellow">MODENA</span>
+            </h1>
+
+            <!-- Sottotitolo -->
+            <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-slate-300 font-light leading-relaxed mb-10 hero-stagger hero-delay-3">
+                Anteprima ufficiale del design delle felpe studentesche. Quattro punti di vista per raccontare la versione in grigio melange con ricami blu e dettagli gialli.
+            </p>
+
+            <!-- Pulsanti CTA -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 hero-stagger hero-delay-4">
+                <a href="#torso" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brandYellow text-brandBlack font-display font-bold text-sm uppercase tracking-wider hover:bg-brandYellowDark hover:-translate-y-0.5 transition-all">
+                    Scopri i 4 dettagli
+                </a>
+                <a href="#intera" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-brandBlueBorder bg-brandBlue text-white font-display font-medium text-sm uppercase tracking-wider hover:border-brandYellow hover:text-brandYellow hover:-translate-y-0.5 transition-all">
+                    Vista completa
+                </a>
+            </div>
+
+            <!-- Indicatore di scroll animato -->
+            <div class="mt-14 hero-stagger hero-delay-5">
+                <a href="#torso" aria-label="Scorri verso i dettagli" class="inline-flex flex-col items-center gap-2 text-slate-400 hover:text-brandYellow transition-colors">
+                    <span class="text-[10px] font-mono uppercase tracking-[0.25em]">Scorri</span>
+                    <svg class="w-5 h-5 animate-float text-brandYellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SHOWCASE SECTION (4 PUNTI DI VISTA) ================= -->
+    <main class="max-w-6xl mx-auto px-5 sm:px-8 py-14 space-y-24 sm:space-y-32">
+
+        <!-- 01. IL TORSO -->
+        <article id="torso" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center reveal">
+            <div class="lg:col-span-7 reveal-child">
+                <div class="showcase-card relative aspect-[4/3] rounded-2xl overflow-hidden flex items-center justify-center">
+                    <span class="absolute top-4 left-4 z-10 text-[10px] font-mono uppercase tracking-[0.2em] px-2.5 py-1 rounded bg-brandBlack/80 border border-brandBlueBorder text-brandYellow">
+                        01 / Torso
+                    </span>
+
+                    <!-- INSERISCI QUI LA FOTO REALE DEL TORSO: salva il file come Torso_Felpa.jpeg -->
+                    <img
+                        src="Torso_Felpa.jpeg"
+                        alt="Primo piano del torso della felpa grigio melange con scritta I.I.S. CORNI MODENA ricamata in blu con bordo giallo"
+                        class="w-full h-full object-cover"
+                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                    >
+
+                    <!-- Fallback elegante se Torso_Felpa.jpeg non è ancora presente -->
+                    <div class="hidden w-full h-full flex flex-col items-center justify-center text-center p-8 bg-brandBlue">
+                        <span class="px-3 py-1 rounded-full bg-brandBlack border border-brandYellow/40 text-brandYellow font-mono text-[10px] uppercase tracking-[0.2em] mb-4">
+                            Immagine non caricata
+                        </span>
+                        <p class="font-display text-lg font-semibold text-white mb-2">Torso — I.I.S. CORNI MODENA</p>
+                        <p class="text-xs text-slate-400 max-w-xs">
+                            Salva la foto ravvicinata della scritta ricamata come <code class="text-brandYellow">Torso_Felpa.jpeg</code> nella stessa cartella del sito per visualizzarla qui.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-5 reveal-child">
+                <div class="inline-flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-brandYellow">01</span>
+                    <span class="h-[1px] w-8 bg-brandYellow"></span>
+                    <span class="text-xs uppercase tracking-[0.2em] text-slate-300">Identità & Storia</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                    I.I.S. CORNI MODENA
+                </h2>
+                <p class="text-slate-300 font-light leading-relaxed text-sm sm:text-base">
+                    Sul fronte campeggia la scritta dell'Istituto ricamata in blu con bordo giallo sulla felpa grigio melange. Radicato nella tradizione tecnica e scientifica di Modena, l'I.I.S. "Fermo Corni" forma da generazioni studenti, tecnici e professionisti capaci di unire rigore, innovazione e legame con il territorio.
+                </p>
+            </div>
+        </article>
+
+        <!-- 02. IL POLSO DESTRO -->
+        <article id="polso" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center reveal">
+            <div class="lg:col-span-5 order-2 lg:order-1 space-y-5 reveal-child">
+                <div class="inline-flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-brandYellow">02</span>
+                    <span class="h-[1px] w-8 bg-brandYellow"></span>
+                    <span class="text-xs uppercase tracking-[0.2em] text-slate-300">Polso Destro</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                    Monogramma "FC"
+                </h2>
+                <p class="text-slate-300 font-light leading-relaxed text-sm sm:text-base">
+                    Sul polso destro trova spazio il nostro logo studentesco <strong class="text-brandYellow font-semibold">"FC"</strong> ricamato in blu e giallo. Un segno distintivo pensato per raccontare il lavoro dei Rappresentanti: dare voce agli studenti, promuovere partecipazione attiva e offrire supporto concreto nella vita scolastica di tutti i giorni.
+                </p>
+            </div>
+
+            <div class="lg:col-span-7 order-1 lg:order-2 reveal-child">
+                <div class="showcase-card relative aspect-[4/3] rounded-2xl overflow-hidden flex items-center justify-center">
+                    <span class="absolute top-4 left-4 z-10 text-[10px] font-mono uppercase tracking-[0.2em] px-2.5 py-1 rounded bg-brandBlack/80 border border-brandBlueBorder text-brandYellow">
+                        02 / Polso Destro
+                    </span>
+
+                    <!-- INSERISCI QUI LA FOTO REALE DEL POLSO: salva il file come Polso_Felpa.jpeg -->
+                    <img
+                        src="Polso_Felpa.jpeg"
+                        alt="Dettaglio del polso destro della felpa grigio melange con monogramma FC ricamato in blu e giallo"
+                        class="w-full h-full object-cover"
+                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                    >
+
+                    <!-- Fallback elegante se Polso_Felpa.jpeg non è ancora presente -->
+                    <div class="hidden w-full h-full flex flex-col items-center justify-center text-center p-8 bg-brandBlue">
+                        <span class="px-3 py-1 rounded-full bg-brandBlack border border-brandYellow/40 text-brandYellow font-mono text-[10px] uppercase tracking-[0.2em] mb-4">
+                            Immagine non caricata
+                        </span>
+                        <p class="font-display text-lg font-semibold text-white mb-2">Polso Destro — Logo "FC"</p>
+                        <p class="text-xs text-slate-400 max-w-xs">
+                            Salva la foto del dettaglio del polso come <code class="text-brandYellow">Polso_Felpa.jpeg</code> nella stessa cartella del sito per visualizzarla qui.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 03. IL CAPPUCCIO -->
+        <article id="cappuccio" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center reveal">
+            <div class="lg:col-span-7 reveal-child">
+                <div class="showcase-card relative aspect-[4/3] rounded-2xl overflow-hidden flex items-center justify-center">
+                    <span class="absolute top-4 left-4 z-10 text-[10px] font-mono uppercase tracking-[0.2em] px-2.5 py-1 rounded bg-brandBlack/80 border border-brandBlueBorder text-brandYellow">
+                        03 / Cappuccio
+                    </span>
+
+                    <!-- INSERISCI QUI LA FOTO REALE DEL CAPPUCCIO: salva il file come Cappuccio_Felpa.jpeg -->
+                    <img
+                        src="Cappuccio_Felpa.jpeg"
+                        alt="Dettaglio del cappuccio della felpa grigio melange con Rosa dei Venti a otto punte ricamata in blu e giallo"
+                        class="w-full h-full object-cover"
+                        onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                    >
+
+                    <!-- Fallback elegante se Cappuccio_Felpa.jpeg non è ancora presente -->
+                    <div class="hidden w-full h-full flex flex-col items-center justify-center text-center p-8 bg-brandBlue">
+                        <span class="px-3 py-1 rounded-full bg-brandBlack border border-brandYellow/40 text-brandYellow font-mono text-[10px] uppercase tracking-[0.2em] mb-4">
+                            Immagine non caricata
+                        </span>
+                        <p class="font-display text-lg font-semibold text-white mb-2">Cappuccio — Rosa dei Venti</p>
+                        <p class="text-xs text-slate-400 max-w-xs">
+                            Salva la foto della Rosa dei Venti sul cappuccio come <code class="text-brandYellow">Cappuccio_Felpa.jpeg</code> nella stessa cartella del sito per visualizzarla qui.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-5 reveal-child">
+                <div class="inline-flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-brandYellow">03</span>
+                    <span class="h-[1px] w-8 bg-brandYellow"></span>
+                    <span class="text-xs uppercase tracking-[0.2em] text-slate-300">Simbolo Sul Cappuccio</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                    Rosa dei Venti a Otto Punte
+                </h2>
+                <p class="text-slate-300 font-light leading-relaxed text-sm sm:text-base">
+                    Ricamata in blu e giallo sulla parte superiore del cappuccio, la <strong class="text-white font-medium">Rosa dei Venti a otto punte</strong> è il cuore simbolico della felpa. Ogni punta rappresenta un indirizzo dell'Istituto e i diversi sbocchi futuri che attendono gli studenti; la sua posizione sopra la testa funge da <span class="text-brandYellow font-medium">bussola</span> per orientare le nostre scelte verso il domani.
+                </p>
+            </div>
+        </article>
+
+        <!-- 04. LA FELPA INTERA -->
+        <article id="intera" class="reveal pt-4">
+            <div class="text-center max-w-2xl mx-auto mb-10 space-y-4 reveal-child">
+                <div class="inline-flex items-center gap-3">
+                    <span class="font-mono text-xs font-semibold text-brandYellow">04</span>
+                    <span class="h-[1px] w-8 bg-brandYellow"></span>
+                    <span class="text-xs uppercase tracking-[0.2em] text-slate-300">Vista Completa</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+                    La Felpa nella sua Interezza
+                </h2>
+                <p class="text-slate-300 font-light leading-relaxed text-sm sm:text-base">
+                    La visione d'insieme della felpa in grigio melange: una linea pulita e contemporanea che riunisce i tre ricami in blu e giallo — scritta frontale, monogramma sul polso destro e Rosa dei Venti sul cappuccio — in un unico capo pensato per rappresentare l'Istituto.
+                </p>
+            </div>
+
+            <div class="showcase-card relative aspect-[4/3] sm:aspect-[16/9] rounded-3xl overflow-hidden flex items-center justify-center reveal-child">
+                <span class="absolute top-5 left-6 z-10 text-[10px] font-mono uppercase tracking-[0.2em] px-2.5 py-1 rounded bg-brandBlack/80 border border-brandBlueBorder text-brandYellow">
+                    04 / Vista Intera
+                </span>
+
+                <!-- INSERISCI QUI LA FOTO COMPLETA FLAT-LAY: salva il file come Completo_Felpa.jpeg -->
+                <img
+                    src="Completo_Felpa.jpeg"
+                    alt="Vista completa flat-lay della felpa grigio melange I.I.S. CORNI MODENA con tutti i ricami in blu e giallo"
+                    class="w-full h-full object-cover"
+                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                >
+
+                <!-- Fallback elegante se Completo_Felpa.jpeg non è ancora presente -->
+                <div class="hidden w-full h-full flex flex-col items-center justify-center text-center p-8 bg-brandBlue">
+                    <span class="px-3 py-1 rounded-full bg-brandBlack border border-brandYellow/40 text-brandYellow font-mono text-[10px] uppercase tracking-[0.2em] mb-4">
+                        Immagine non caricata
+                    </span>
+                    <p class="font-display text-xl font-semibold text-white mb-2">Felpa Intera — Flat-Lay</p>
+                    <p class="text-xs text-slate-400 max-w-sm">
+                        Salva la foto completa della felpa grigio melange come <code class="text-brandYellow">Completo_Felpa.jpeg</code> nella stessa cartella del sito per visualizzarla qui.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- ================= SEZIONE RINGRAZIAMENTI (CREDITS) ================= -->
+    <section id="credits" class="max-w-4xl mx-auto px-5 sm:px-8 py-24 reveal">
+        <div class="relative rounded-3xl border border-brandBlueBorder bg-brandBlue p-8 sm:p-14 text-center overflow-hidden">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-[2px] bg-brandYellow"></div>
+
+            <span class="text-[11px] uppercase tracking-[0.25em] text-brandYellow font-mono block mb-4">
+                Credits & Ringraziamenti
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mb-6">
+                Dietro il Design
+            </h2>
+            <p class="text-slate-200 text-base sm:text-lg font-light leading-relaxed max-w-xl mx-auto">
+                Un ringraziamento speciale a 
+                <span class="text-brandYellow font-display font-bold border-b border-brandYellow/70 pb-0.5 px-1">
+                    [Nome Designer]
+                </span>
+                per l'idea creativa, la cura dei dettagli e la realizzazione grafica del design delle felpe.
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-t border-brandBlueBorder/60 bg-brandBlack">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="text-xs sm:text-sm font-medium text-white tracking-wide">
+                    Rappresentanti degli Studenti • <span class="text-brandYellow">I.I.S. Fermo Corni Modena</span>
+                </p>
+                <p class="text-[11px] text-slate-400 mt-1">
+                    Anteprima del solo design — Rilascio per l'anno nuovo
+                </p>
+            </div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-brandYellow font-mono">
+                Solo Design
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= SCRIPT ANIMAZIONI ================= -->
+    <script>
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 1. Scroll-triggered reveal con IntersectionObserver
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // 2. Barra di progresso allo scroll e parallasse leggera sulla Hero
+        const progressBar = document.getElementById('scroll-progress');
+        const heroParallax = document.getElementById('hero-parallax');
+
+        let ticking = false;
+        function updateOnScroll() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+            if (progressBar) {
+                progressBar.style.width = `${progress}%`;
+            }
+
+            if (heroParallax && !prefersReducedMotion && scrollTop < window.innerHeight * 1.2) {
+                const offset = scrollTop * 0.18;
+                const opacity = Math.max(0, 1 - scrollTop / (window.innerHeight * 0.85));
+                heroParallax.style.transform = `translate3d(0, ${offset}px, 0)`;
+                heroParallax.style.opacity = `${opacity}`;
+            }
+
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateOnScroll);
+                ticking = true;
+            }
+        }, { passive: true });
+    </script>
+</body>
+</html>
